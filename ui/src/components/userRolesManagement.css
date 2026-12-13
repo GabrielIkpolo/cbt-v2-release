@@ -1,0 +1,274 @@
+/* ============================================
+   USER ROLES MANAGEMENT — Modern Admin Component
+   ============================================ */
+
+.userRolesContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.userRolesContainer h2 {
+    color: #1a1a2e;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* ============================================
+   FILTERS SECTION
+   ============================================ */
+.filtersSection {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.searchBoxWrapper {
+    flex: 1;
+    min-width: 300px;
+}
+
+.searchInput {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #e1e5eb;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+}
+
+.searchInput:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.roleFilterWrapper .filterSelect {
+    padding: 12px 16px;
+    border: 2px solid #e1e5eb;
+    border-radius: 12px;
+    font-size: 14px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.roleFilterWrapper .filterSelect:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.statsSummary {
+    display: flex;
+    gap: 16px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.statItem strong {
+    color: #495057;
+}
+
+/* ============================================
+   TABLE CONTAINER & STYLING
+   ============================================ */
+.tableContainer {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.rolesTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.rolesTable thead tr {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.rolesTable th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #ffffff;
+    border: none;
+    white-space: nowrap;
+}
+
+.rolesTable td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.evenRow {
+    background-color: #ffffff;
+}
+
+.oddRow {
+    background-color: #fafbfc;
+}
+
+.rolesTable tbody tr:hover {
+    background-color: #f5f7ff;
+    transition: background-color 0.2s ease;
+}
+
+.nameCell {
+    font-weight: 500;
+    color: #1a1a2e;
+}
+
+.emailCell {
+    color: #667eea;
+}
+
+.hierarchyCell {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.schoolName {
+    font-weight: 500;
+    color: #495057;
+}
+
+.separator {
+    margin: 0 4px;
+    color: #adb5bd;
+}
+
+/* ============================================
+   ROLE BADGES
+   ============================================ */
+.roleBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-admin {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    color: #856404;
+}
+
+.badge-lecturer {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+}
+
+.badge-student {
+    background: linear-gradient(135deg, #cce5ff 0%, #b8daff 100%);
+    color: #004085;
+}
+
+/* ============================================
+   ROLE SELECT DROPDOWN
+   ============================================ */
+.roleSelect {
+    padding: 8px 12px;
+    border: 2px solid #e1e5eb;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.roleSelect:hover {
+    border-color: #667eea;
+}
+
+.roleSelect:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* ============================================
+   LOADING & ERROR STATES
+   ============================================ */
+.loadingState,
+.noResults {
+    text-align: center;
+    padding: 48px 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.loadingState {
+    color: #6c757d;
+    font-size: 16px;
+}
+
+.noResults {
+    color: #adb5bd;
+    font-size: 16px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1024px) {
+    .userRolesContainer {
+        padding: 16px;
+    }
+    
+    .filtersSection {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 768px) {
+    .rolesTable thead {
+        display: none;
+    }
+    
+    .rolesTable,
+    .rolesTableBody,
+    .rolesTableHead tr,
+    tr,
+    th,
+    td {
+        display: block;
+    }
+    
+    .rolesTable td {
+        padding: 8px 16px;
+        text-align: right;
+        position: relative;
+        padding-left: 50%;
+    }
+    
+    .rolesTable td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 16px;
+        width: 45%;
+        text-align: left;
+        font-weight: 600;
+        color: #6c757d;
+    }
+}

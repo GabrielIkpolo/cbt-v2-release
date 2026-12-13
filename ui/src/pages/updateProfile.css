@@ -1,0 +1,87 @@
+.updateProfilePage {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+.updateProfilePage h2 {
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.profileContent {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Info Grid */
+.infoGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.infoItem {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #4a90d9;
+}
+
+.infoItem strong {
+    display: block;
+    color: #666;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.infoItem {
+    color: #333;
+    font-size: 1rem;
+}
+
+/* Action Buttons */
+.profileActions {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.backBtn {
+    padding: 12px 30px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.backBtn:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .updateProfilePage {
+        margin: 20px;
+        padding: 15px;
+    }
+    
+    .profileContent {
+        padding: 20px;
+    }
+    
+    .infoGrid {
+        grid-template-columns: 1fr;
+    }
+}

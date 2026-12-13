@@ -1,0 +1,114 @@
+# CBT Exam Question Format Documentation (Updated - Phase 2)
+
+## Overview
+
+Questions can be uploaded via CSV file. The system supports **TWO formats** for options:
+
+---
+
+## 🆕 NEW FORMAT (Recommended) — JSON Object with Labels
+
+### CSV Structure:
+```csv
+subject,durationMinutes,text,options,correctAnswer,image,examId
+Mathematics,10,What is 2 + 2?,A|2;B|4;C|6;D|8,B,,exam123
+```
+
+### Options Format:
+- **Separator**: Semicolon (`;`) between options
+- **Label/Text Separator**: Pipe (`|`) between label and text
+- **Labels**: A, B, C, D, E (uppercase letters)
+- **Storage**: JSON object `{"A": "2", "B": "4", "C": "6", "D": "8"}`
+
+### Example:
+```csv
+Science,5,What planet is closest to the sun?,A|Venus;B|Mercury;C|Mars;D|Earth,B,,exam456
+History,10,Who was the first US president?,A|Washington;B|Jefferson;C|Adams;D|Lincoln,A,,exam789
+```
+
+### Display: Options shown in **column layout** (grid) on exam page:
+```
+┌─────────────┬─────────────┐
+│ A. Venus    │ B. Mercury  │
+├─────────────┼─────────────┤
+│ C. Mars     │ D. Earth    │
+└─────────────┴─────────────┘
+```
+
+---
+
+## 📦 OLD FORMAT (Backward Compatible) — Array with Labels
+
+### CSV Structure:
+```csv
+subject,durationMinutes,text,options,correctAnswer,image,examId
+Mathematics,10,What is 2 + 2?,A: 2; B: 4; C: 6; D: 8,B,,exam123
+```
+
+### Options Format:
+- **Separator**: Semicolon (`;`) between options
+- **Label/Text Separator**: Colon (`:`) or space after label
+- **Labels**: A, B, C, D (uppercase letters followed by colon/space)
+- **Storage**: Array `["A: 2", "B: 4", "C: 6", "D: 8"]`
+
+### Example:
+```csv
+Science,5,What planet is closest to the sun?,A: Venus; B: Mercury; C: Mars; D: Earth,B,,exam456
+```
+
+---
+
+## 📋 Column Definitions
+
+| Column | Required | Description |
+|--------|----------|-------------|
+| `subject` | Yes | Exam subject name |
+| `durationMinutes` | Yes | Duration in minutes (integer) |
+| `text` | Yes | Question text |
+| `options` | Yes | Options in NEW or OLD format |
+| `correctAnswer` | Yes | Letter of correct answer (A, B, C, D, or E) |
+| `image` | No | Image filename (optional) |
+| `examId` | No | Exam ID (auto-generated if omitted) |
+
+---
+
+## 🔄 Auto-Detection
+
+The system **automatically detects** which format is being used:
+- If options contain `|` → NEW format (JSON object)
+- If options contain `:` or space after letter → OLD format (array)
+
+Both formats work seamlessly — no configuration needed!
+
+---
+
+## 📊 Backend Storage
+
+### NEW Format Stored As:
+```json
+{
+  "A": "Option A text",
+  "B": "Option B text", 
+  "C": "Option C text",
+  "D": "Option D text"
+}
+```
+
+### OLD Format Stored As:
+```json
+["A: Option A text", "B: Option B text", "C: Option C text"]
+```
+
+---
+
+## 🎨 Frontend Display (Phase 2)
+
+Options are displayed in a **responsive grid layout**:
+- Desktop: Multiple columns side-by-side
+- Tablet: 2 columns
+- Mobile: Single column (stacked vertically)
+
+Each option appears as a clickable card with:
+- Bold letter label (A, B, C, D...)
+- Option text
+- Visual selection state (highlighted when selected)

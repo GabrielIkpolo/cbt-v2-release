@@ -1,0 +1,11 @@
+subject,durationMinutes,text,options,correctAnswer,image,questionType
+General Knowledge Quiz,20,What is the capital of France?,A|London;B|Berlin;C|Paris;D|Madrid,C,,MCQ
+General Knowledge Quiz,20,Which planet is known as the Red Planet?,A|Venus;B|Mars;C|Jupiter;D|Saturn,B,,MCQ
+General Knowledge Quiz,20,What is the largest ocean on Earth?,A|Atlantic;B|Indian;C|Arctic;D|Pacific,D,,MCQ
+General Knowledge Quiz,20,How many continents are there?,A|5;B|6;C|7;D|8,C,,MCQ
+General Knowledge Quiz,20,What is the chemical symbol for Gold?,A|Go;B|Gd;C|Au;D|Ag,C,,MCQ
+General Knowledge Quiz,20,Which gas do plants absorb from the atmosphere?,A|Oxygen;B|Nitrogen;C|Carbon Dioxide;D|Hydrogen,C,,MCQ
+General Knowledge Quiz,20,What is the speed of light approximately?,A|300000 km/s;B|150000 km/s;C|500000 km/s;D|100000 km/s,A,,MCQ
+General Knowledge Quiz,20,Who painted the Mona Lisa?,A|Van Gogh;B|Picasso;C|Da Vinci;D|Michelangelo,C,,MCQ
+General Knowledge Quiz,20,What is the hardest natural substance on Earth?,A|Gold;B|Iron;C|Diamond;D|Platinum,C,,MCQ
+General Knowledge Quiz,20,Which country has the largest population?,A|India;B|USA;C|China;D|Russia,A,,MCQ

@@ -1,0 +1,53 @@
+# ── Environment files (secrets) ──
+.env
+*.local.env
+
+# ── Node modules ──
+node_modules/
+.pnpm-store/
+
+# ── Build output ──
+dist/
+build/
+
+# ── Uploaded files (images, passport photos) ──
+server/fileStorage/
+deploy/file-storage/
+
+# ── IDE / Editor ──
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── OS files ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs and debug ──
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ── Test artifacts ──
+coverage/
+.nyc_output/
+
+# ── Personal working docs (internal TODOs, audit reports, plans) ──
+TODO*.md
+IMPLEMENTATION_PLAN*
+*_AUDIT_*.md
+COMPREHENSIVE_AUDIT_REPORT.md
+FIREFOX_SSE_FIX_SUMMARY.md
+.Rhistory
+
+# ── Dev/test scripts & data (kept locally, not for public repo) ──
+server/test-*.js
+server/run-tests.sh
+server/test-exam.csv
+
+# ── Misc junk ──
+ui/lodash
+.gitmodules

@@ -1,0 +1,110 @@
+.passportUploadContainer {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+}
+
+.passportUploadContainer h3 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+/* Photo Preview */
+.photoPreview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.passportImage {
+    width: 120px;
+    max-width: 100%;
+    height: 150px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.passportImage:hover {
+    transform: scale(1.05);
+}
+
+.noPhoto {
+    padding: 30px 40px;
+    background: white;
+    border-radius: 8px;
+    border: 2px dashed #ccc;
+    color: #999;
+    font-style: italic;
+}
+
+.deletePhotoBtn {
+    padding: 8px 16px;
+    background: #f8d7da;
+    color: #721c24;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.deletePhotoBtn:hover:not(:disabled) {
+    background: #f5c6cb;
+    transform: translateY(-1px);
+}
+
+.deletePhotoBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Upload Controls */
+.uploadControls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.uploadLabel {
+    padding: 10px 20px;
+    background: #4a90d9;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.uploadLabel:hover:not(:disabled) {
+    background: #357abd;
+    transform: translateY(-1px);
+}
+
+.photoHint {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .photoPreview {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .passportImage {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+    }
+}

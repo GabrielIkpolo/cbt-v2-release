@@ -1,0 +1,11 @@
+subject,durationMinutes,text,options,correctAnswer,image,questionType,referenceAnswer,essayModuleEnabled,essayMaxScore
+JavaScript Fundamentals Demo Exam,30,What does 'let' declare in JavaScript?,A|A constant value;B|A block-scoped variable;C|A function parameter;D|An import statement,B,,MCQ,,true,40
+JavaScript Fundamentals Demo Exam,30,Which method converts a JSON string to an object?,A|JSON.stringify();B|JSON.parse();C|JSON.convert();D|JSON.toObject(),B,,MCQ,,,
+JavaScript Fundamentals Demo Exam,30,What is the output of: console.log(typeof null)?,"A|""object"";B|""null"";C|""undefined"";D|""number""",A,,MCQ,,,
+JavaScript Fundamentals Demo Exam,30,Which keyword creates a JavaScript class?,A|class;B|createClass;C|defineClass;D|newClass,A,,MCQ,,,
+JavaScript Fundamentals Demo Exam,30,What does '===' compare in JavaScript?,A|Value only;B|Type only;C|Both value and type;D|Memory reference,C,,MCQ,,,
+JavaScript Fundamentals Demo Exam,30,Which array method adds an element to the end?,A|prepend();B|append();C|push();D|add(),C,,MCQ,,,
+JavaScript Fundamentals Demo Exam,30,What is a closure in JavaScript?,A|A loop that runs forever;B|A function with access to its outer scope's variables;C|A built-in browser API;D|An error handling mechanism,B,,MCQ,,,
+JavaScript Fundamentals Demo Exam,30,Which HTML tag is used for inline CSS?,A|<style>;B|<css>;C|<link>;D|inline styles use the 'style' attribute,D,,MCQ,,,
+JavaScript Fundamentals Demo Exam,30,What does DOM stand for?,A|Document Object Model;B|Data Output Method;C|Digital Ordinance Model;D|Desktop Orientation Module,A,,MCQ,,,
+JavaScript Fundamentals Demo Exam,30,Which JavaScript method removes the last element from an array?,A|pop();B|shift();C|remove();D|delete(),A,,MCQ,,true,40

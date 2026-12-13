@@ -1,0 +1,97 @@
+# CBT-V2 Docker Deployment
+# One-command deployment with MongoDB (persistent), Node.js backend, and Nginx frontend.
+#
+# Usage:
+#   1. Copy .env.example to .env and adjust settings
+#   2. Run: docker compose up -d
+#   3. Access at http://localhost
+
+services:
+  # ──────────────────────────────────────────────
+  # MongoDB — persistent data via named volume
+  # ──────────────────────────────────────────────
+  mongo:
+    image: mongo:7.0
+    container_name: cbt-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: cbt-V2
+    volumes:
+      - mongo-data:/data/db
+      - ./mongo-init/init-replica.sh:/docker-entrypoint-initdb.d/01-init-replica.sh:ro
+    ports:
+      - "27017:27017"
+    networks:
+      - cbt-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/cbt-V2 --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ──────────────────────────────────────────────
+  # Backend — Node.js / Express API server
+  # ──────────────────────────────────────────────
+  server:
+    build:
+      context: ../server
+      dockerfile: ../../deploy/Dockerfile.server
+    container_name: cbt-server
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Override DATABASE_URL to point to the mongo service inside Docker.
+      # All other variables (JWT_SECRETE, ALLOWED_ORIGINS, LLM_*) come from .env file.
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persist uploaded images and passport photos on the host
+      - ./file-storage:/app/fileStorage
+    depends_on:
+      mongo:
+        condition: service_healthy
+    # Health check for the server itself (after Prisma connects)
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    networks:
+      - cbt-network
+
+  # ──────────────────────────────────────────────
+  # Frontend — Nginx serving the React build
+  # ──────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: cbt-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      # Mount the built frontend files
+      - ../ui/dist:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - server
+    networks:
+      - cbt-network
+
+# ──────────────────────────────────────────────
+# Volumes — persistent data
+# ──────────────────────────────────────────────
+volumes:
+  mongo-data:
+    driver: local
+  file-storage:
+    driver: local
+
+# ──────────────────────────────────────────────
+# Network — isolated container communication
+# ──────────────────────────────────────────────
+networks:
+  cbt-network:
+    driver: bridge

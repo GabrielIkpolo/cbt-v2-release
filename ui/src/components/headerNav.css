@@ -1,0 +1,351 @@
+/* ============================================
+   Header Navigation — Premium Design
+   Modern glassmorphism + gradient effects
+   ============================================ */
+
+:root {
+  --header-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  --header-scrolled: rgba(26, 26, 46, 0.98);
+  --accent-blue: #4a90d9;
+  --accent-green: #27ae60;
+  --text-white: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================
+   MAIN HEADER CONTAINER
+   ============================================ */
+
+.headers {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: var(--header-bg);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+.headers.scrolled {
+  background: var(--header-scrolled);
+  padding: 12px 40px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+/* ============================================
+   LOGO SECTION
+   ============================================ */
+
+.headerLogo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.headerLogo:hover {
+  transform: scale(1.05);
+}
+
+.logoImg {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.logoText {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-white);
+  letter-spacing: -0.5px;
+}
+
+.logoAccent {
+  color: var(--accent-blue);
+  font-weight: 900;
+}
+
+/* ============================================
+   DESKTOP NAVIGATION
+   ============================================ */
+
+.desktopNav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.navListParent {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 8px;
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.listItems {
+  margin: 0;
+}
+
+.navLink {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navLink:hover {
+  color: var(--text-white);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.navLink.active {
+  color: var(--text-white);
+  background: linear-gradient(135deg, var(--accent-blue) 0%, #357abd 100%);
+  box-shadow: 0 4px 15px rgba(74, 144, 217, 0.35);
+}
+
+/* ============================================
+   RIGHT SECTION — User + Auth Buttons
+   ============================================ */
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.userGreeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.userGreeting:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.headerAvatar {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.headerAvatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.userName {
+  color: var(--text-white);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   AUTH BUTTONS
+   ============================================ */
+
+.loginButton,
+.registerButton,
+.logoutBtn {
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loginButton {
+  background: transparent;
+  color: var(--text-white);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.loginButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--text-white);
+  transform: translateY(-2px);
+}
+
+.registerButton {
+  background: linear-gradient(135deg, var(--accent-green) 0%, #229954 100%);
+  color: var(--text-white);
+  border: none;
+  box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+}
+
+.registerButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(39, 174, 96, 0.45);
+}
+
+.logoutBtn {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: var(--text-white);
+  border: none;
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+.logoutBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.45);
+}
+
+/* ============================================
+   HAMBURGER MENU — Animated Icon
+   ============================================ */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.hamburger .bar {
+  width: 28px;
+  height: 3px;
+  background: var(--text-white);
+  border-radius: 3px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hamburger.open .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.open .bar:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.hamburger.open .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ============================================
+   MOBILE RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .headers {
+    padding: 14px 24px;
+  }
+  
+  .navListParent {
+    gap: 4px;
+    padding: 6px;
+  }
+  
+  .navLink {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .headers {
+    padding: 12px 20px;
+  }
+  
+  .desktopNav {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--header-scrolled);
+    backdrop-filter: blur(20px);
+    padding: 16px;
+    transform: translateY(-150%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border-radius: 0 0 16px 16px;
+  }
+  
+  .desktopNav.mobile-open {
+    transform: translateY(0);
+  }
+  
+  .navListParent {
+    flex-direction: column;
+    background: transparent;
+    padding: 0;
+    gap: 4px;
+  }
+  
+  .listItems {
+    width: 100%;
+  }
+  
+  .navLink {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border-radius: 8px;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+  
+  .userName {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoText {
+    font-size: 1.3rem;
+  }
+  
+  .logoImg {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .loginButton,
+  .registerButton,
+  .logoutBtn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}

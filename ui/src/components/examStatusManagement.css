@@ -1,0 +1,350 @@
+/* ============================================
+   EXAM STATUS MANAGEMENT — Modern Admin Component
+   ============================================ */
+
+.examStatusContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.examStatusContainer h2 {
+    color: #1a1a2e;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* ============================================
+   FILTER SECTION
+   ============================================ */
+.filterSection {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filterSelect {
+    padding: 12px 16px;
+    border: 2px solid #e1e5eb;
+    border-radius: 12px;
+    font-size: 14px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filterSelect:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.statsSummary {
+    display: flex;
+    gap: 16px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.statItem {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.statItem.active {
+    color: #16a34a;
+}
+
+.statItem.inactive {
+    color: #dc2626;
+}
+
+.statItem strong {
+    color: #495057;
+}
+
+/* ============================================
+   TABLE CONTAINER & STYLING
+   ============================================ */
+.tableContainer {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.statusTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.statusTable thead tr {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.statusTable th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #ffffff;
+    border: none;
+    white-space: nowrap;
+}
+
+.statusTable td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.even {
+    background-color: #ffffff;
+}
+
+.odd {
+    background-color: #fafbfc;
+}
+
+.inactive-row {
+    opacity: 0.7;
+}
+
+.statusTable tbody tr:hover {
+    background-color: #f5f7ff;
+    transition: background-color 0.2s ease;
+}
+
+.nameCell {
+    font-weight: 500;
+    color: #1a1a2e;
+}
+
+/* ============================================
+   STATUS BADGES
+   ============================================ */
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.active-badge {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #166534;
+}
+
+.inactive-badge {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #991b1b;
+}
+
+/* ============================================
+   TOGGLE BUTTONS
+   ============================================ */
+.toggleBtn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.toggleBtn.activate {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #166534;
+}
+
+.toggleBtn.activate:hover {
+    background: linear-gradient(135deg, #bbf7d0 0%, #86efac 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(22, 101, 52, 0.2);
+}
+
+.toggleBtn.deactivate {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #991b1b;
+}
+
+.toggleBtn.deactivate:hover {
+    background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(153, 27, 27, 0.2);
+}
+
+/* ============================================
+   INFO BOX
+   ============================================ */
+.infoBox {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 4px solid #3b82f6;
+}
+
+.infoBox h4 {
+    color: #1e40af;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.infoBox ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.infoBox li {
+    color: #1e3a8a;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 8px;
+}
+
+.infoBox li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: #3b82f6;
+    font-weight: bold;
+}
+
+/* ============================================
+   LOADING & EMPTY STATES
+   ============================================ */
+.loadingState,
+.noResults {
+    text-align: center;
+    padding: 48px 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.loadingState {
+    color: #6c757d;
+    font-size: 16px;
+}
+
+.noResults {
+    color: #adb5bd;
+    font-size: 16px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1024px) {
+    .examStatusContainer {
+        padding: 16px;
+    }
+    
+    .filterSection {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 768px) {
+    .statusTable thead {
+        display: none;
+    }
+    
+    .statusTable,
+    tbody,
+    tr,
+    th,
+    td {
+        display: block;
+    }
+    
+    .statusTable td {
+        padding: 8px 16px;
+        text-align: right;
+        position: relative;
+        padding-left: 50%;
+    }
+    
+    .statusTable td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 16px;
+        width: 45%;
+        text-align: left;
+        font-weight: 600;
+        color: #6c757d;
+    }
+}
+
+/* ============================================
+   Pagination controls (Exam Status Management)
+   ============================================ */
+.paginationControls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.paginationInfo {
+    font-size: 0.875rem;
+    color: #4b5563;
+    white-space: nowrap;
+}
+
+.paginationNumbers {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.paginationControls .pageButton {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.paginationControls .pageButton:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: #6366f1;
+}
+
+.paginationControls .pageButton.active {
+    background: #4f46e5;
+    color: #fff;
+    border-color: #4f46e5;
+}
+
+.paginationControls .pageButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

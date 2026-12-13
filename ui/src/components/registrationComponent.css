@@ -1,0 +1,225 @@
+ .selectionMode {
+     margin-top: 5px;
+     text-align: left;
+     margin-left: 1rem;
+ }
+
+ .theNavLink1,
+ .theNavLink2 {
+     background-color: initial;
+     text-decoration: none;
+     /* color: black; */
+ }
+
+ .theNavLink1:hover {
+    color: green;
+}
+
+ .theNavLink2:hover {
+     color: red;
+ }
+
+ 
+
+ .userRegistration {
+     text-align: center;
+     margin: 3rem;
+ }
+
+ .registerForm {
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     width: 60%;
+     margin: auto;
+ }
+
+ .registerInputes {
+     padding: 10px;
+     width: 97%;
+     margin: 10px;
+     border-radius: 15px;
+     border: none;
+ }
+
+ .selectOption {
+     width: 100%;
+     margin: 10px;
+     padding: 10px;
+     border: none;
+     border-radius: 15px;
+ }
+
+ .registerBtn {
+     width: 100%;
+     padding: 10px;
+     margin: 10px;
+     border: none;
+     border-radius: 15px;
+     background-color: red;
+     color: white;
+ }
+
+ .registerBtn:hover {
+     cursor: pointer;
+     background-color: rgb(238, 116, 116);
+ }
+
+ .sucessfulDivNotification {
+     display: flex;
+     justify-content: center;
+     flex-direction: column;
+     width: 40%;
+     margin: auto;
+ }
+
+ .registerAnother {
+     padding: 10px;
+     background-color: red;
+     color: white;
+     border: none;
+     border-radius: 15px;
+ }
+
+ .registerAnother:hover {
+     cursor: pointer;
+     background-color: rgb(236, 77, 77);
+ }
+
+ .sucessfulDivNotification p {
+     text-align: center;
+ }
+
+ .registerForm p {
+     text-align: center;
+     color: red;
+ }
+
+/* ============================================ */
+/* PASSPORT PHOTO UPLOAD - DUAL INPUT SUPPORT   */
+/* ============================================ */
+.passportUploadSection {
+    margin: 15px 0;
+    padding: 15px;
+    border: 2px dashed #dee2e6;
+    border-radius: 12px;
+    background: #f8f9fa;
+}
+
+.passportUploadSection h4 {
+    margin: 0 0 12px 0;
+    color: #495057;
+    font-size: 1rem;
+}
+
+/* Toggle Buttons */
+.photoInputToggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.toggleBtn {
+    flex: 1;
+    padding: 10px 16px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    background: white;
+    color: #495057;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggleBtn:hover {
+    border-color: #6c757d;
+    background: #e9ecef;
+}
+
+.toggleBtn.active {
+    border-color: #2ecc71;
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+    font-weight: 600;
+}
+
+/* File Upload Label */
+.fileUploadLabel {
+    display: inline-block;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.fileUploadLabel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Photo Preview */
+.photoPreviewContainer {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.passportPreviewImg {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #2ecc71;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.clearPhotoBtn {
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.clearPhotoBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+}
+
+
+ @media (max-width: 768px) {
+    /* Allow the main form to take up more space */
+    .registerForm {
+        width: 90%; /* Use most of the screen width */
+    }
+
+    /* Ensure inputs and selects don't have excessive horizontal margins */
+    .registerInputes,
+    .selectOption,
+    .registerBtn {
+        width: 100%; /* Fill the width of the form container */
+        margin-left: 0;
+        margin-right: 0;
+        box-sizing: border-box; /* Include padding in width calculation */
+    }
+
+    /* Adjust spacing for the success message on mobile */
+    .sucessfulDivNotification {
+        width: 90%;
+    }
+
+    .selectionMode {
+        text-align: center; /* Center the Register/Update links */
+        margin-left: 0;
+    }
+}

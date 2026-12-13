@@ -1,0 +1,240 @@
+/* ============================================
+   Footer Navigation — Premium Design
+   Multi-column layout with gradient background
+   ============================================ */
+
+.footer {
+  background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+  color: #ffffff;
+  padding: 0;
+  margin-top: auto;
+}
+
+/* ============================================
+   TOP SECTION — Multi-Column Layout
+   ============================================ */
+
+.footerTop {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+  padding: 60px 40px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   BRAND SECTION
+   ============================================ */
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footerLogoText {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.footerAccent {
+  color: #4a90d9;
+  font-weight: 900;
+}
+
+.footerDescription {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.7;
+  font-size: 0.95rem;
+  max-width: 350px;
+}
+
+/* ============================================
+   LINKS SECTIONS
+   ============================================ */
+
+.footerLinks h4,
+.footerContact h4 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.footerLinks h4::after,
+.footerContact h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #4a90d9 0%, #6bb5f0 100%);
+  border-radius: 2px;
+}
+
+.footerLinks ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footerLinks ul li a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footerLinks ul li a:hover {
+  color: #4a90d9;
+  transform: translateX(6px);
+}
+
+.footerLinks ul li a::before {
+  content: '›';
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.footerLinks ul li a:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.contactIcon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+/* ============================================
+   DIVIDER
+   ============================================ */
+
+.footerDivider {
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 100%
+  );
+  margin: 0 40px;
+}
+
+/* ============================================
+   BOTTOM SECTION — Copyright
+   ============================================ */
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.copyright {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.poweredBy {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.poweredBy strong {
+  color: #4a90d9;
+  font-weight: 700;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .footerTop {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 48px 32px 32px;
+  }
+  
+  .footerBrand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .footerTop {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 24px 24px;
+  }
+  
+  .footerBrand {
+    text-align: center;
+    align-items: center;
+  }
+  
+  .footerDescription {
+    max-width: 100%;
+  }
+  
+  .footerDivider {
+    margin: 0 24px;
+  }
+  
+  .footerBottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footerTop {
+    padding: 32px 20px 20px;
+    gap: 24px;
+  }
+  
+  .footerDivider {
+    margin: 0 20px;
+  }
+  
+  .footerBottom {
+    padding: 16px 20px;
+  }
+}

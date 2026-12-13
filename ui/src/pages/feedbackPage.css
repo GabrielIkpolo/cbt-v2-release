@@ -1,0 +1,259 @@
+/* ============================================
+   Feedback Page — Student-Facing Form
+   Clean, focused submission experience
+   ============================================ */
+
+.feedbackPageContainer {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.successBanner {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+    padding: 16px 24px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid #c3e6cb;
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedbackPageHeader {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.feedbackPageHeader h2 {
+    font-size: 2rem;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.feedbackPageHeader p {
+    color: #6b7c8d;
+    font-size: 1.05rem;
+}
+
+/* ============================================
+   FORM CARD
+   ============================================ */
+
+.feedbackFormCard {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e8ecf0;
+    margin-bottom: 32px;
+}
+
+.feedbackForm {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formGroup label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.labelIcon {
+    font-size: 1.1rem;
+}
+
+.formInput {
+    padding: 14px 18px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #fafbfc;
+    font-family: inherit;
+}
+
+.formInput:focus {
+    outline: none;
+    border-color: #4a90d9;
+    box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.1);
+    background: #ffffff;
+}
+
+.formInput::placeholder {
+    color: #9ca3af;
+}
+
+.selectInput {
+    cursor: pointer;
+}
+
+.textareaInput {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* ============================================
+   STAR RATING
+   ============================================ */
+
+.stars {
+    display: flex;
+    gap: 8px;
+}
+
+.star {
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: #d1d5db;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+    line-height: 1;
+}
+
+.star:hover {
+    transform: scale(1.2);
+}
+
+.star.filled {
+    color: #f59e0b;
+    text-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+/* ============================================
+   SUBMIT BUTTON
+   ============================================ */
+
+.submitBtn {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(74, 144, 217, 0.35);
+    margin-top: 8px;
+}
+
+.submitBtn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(74, 144, 217, 0.45);
+}
+
+.submitBtn.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   INFO CARD
+   ============================================ */
+
+.infoCard {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid #bae6fd;
+}
+
+.infoCard h4 {
+    color: #0369a1;
+    margin: 0 0 16px 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.infoCard ul {
+    margin: 0;
+    padding-left: 24px;
+    color: #0c4a6e;
+    font-size: 0.95rem;
+    line-height: 2;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .feedbackFormCard {
+        padding: 28px 24px;
+    }
+    
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+    
+    .star {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .feedbackPageContainer {
+        padding: 0 16px;
+        margin: 24px auto;
+    }
+    
+    .feedbackFormCard {
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+    
+    .feedbackPageHeader h2 {
+        font-size: 1.6rem;
+    }
+}

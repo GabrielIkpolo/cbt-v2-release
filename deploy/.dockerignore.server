@@ -1,0 +1,9 @@
+# ── Docker ignore for server build context ──
+node_modules
+npm-debug.log*
+pnpm-debug.log*
+.env
+dist
+*.log
+.git
+.gitignore

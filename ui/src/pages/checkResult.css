@@ -1,0 +1,325 @@
+.checkResultContainer {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.checkResultContainer h1 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+/* Search Card */
+.searchCard {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+
+.searchCard h2 {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    margin: 0 0 20px 0;
+}
+
+.searchForm {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.formGroup {
+    flex: 1;
+    min-width: 200px;
+}
+
+.formGroup label {
+    display: block;
+    margin-bottom: 6px;
+    color: #495057;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.formGroup input,
+.formGroup select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.searchBtn {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 180px;
+}
+
+.searchBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.searchBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Error Display */
+.errorDisplay {
+    background: #fdf2f2;
+    border: 1px solid #e74c3c;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.errorDisplay p {
+    color: #c0392b;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Results Card */
+.resultsCard {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.studentHeader {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.studentHeader h2 {
+    color: #2c3e50;
+    font-size: 1.2rem;
+    margin: 0 0 15px 0;
+}
+
+.studentInfoGrid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.infoItem {
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+.infoItem strong {
+    color: #2c3e50;
+}
+
+.resultsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.resultsHeader h2 {
+    color: #2c3e50;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.exportBtn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.exportBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+}
+
+/* Results Table */
+.resultsTableWrapper {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.resultsTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.resultsTable th,
+.resultsTable td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.resultsTable thead {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.resultsTable th {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.resultsTable tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.examNameCell {
+    color: #495057;
+    font-weight: 500;
+}
+
+.scoreCell {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.status-pass, .scoreCell.pass {
+    color: #27ae60;
+}
+
+.status-fail, .scoreCell.fail {
+    color: #e74c3c;
+}
+
+/* Status Badges */
+.status-pass::before {
+    content: '✓ ';
+}
+
+.status-fail::before {
+    content: '✗ ';
+}
+
+/* Summary Stats */
+.summaryStats {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #e9ecef;
+    flex-wrap: wrap;
+}
+
+.statCard {
+    flex: 1;
+    min-width: 120px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.statCard.passed {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+}
+
+.statCard.failed {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+}
+
+.statCard.total {
+    background: linear-gradient(135deg, #cce5ff 0%, #b8daff 100%);
+}
+
+.statValue {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.statCard.passed .statValue { color: #155724; }
+.statCard.failed .statValue { color: #721c24; }
+.statCard.total .statValue { color: #004085; }
+
+.statLabel {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/* No Results */
+.noResults {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .checkResultContainer {
+        padding: 0 15px;
+        margin: 20px auto;
+    }
+
+    .searchForm {
+        flex-direction: column;
+    }
+
+    .formGroup {
+        min-width: 100%;
+    }
+
+    .searchBtn {
+        width: 100%;
+    }
+
+    .resultsHeader {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .exportBtn {
+        text-align: center;
+    }
+
+    .studentInfoGrid {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .summaryStats {
+        flex-direction: column;
+    }
+}

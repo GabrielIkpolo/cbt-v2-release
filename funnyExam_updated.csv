@@ -1,0 +1,5 @@
+subject,durationMinutes,text,options,correctAnswer,image,questionType
+Demo,7,What is 2 + 2?,A| 3; B| 4; C| 5; D| 6,B,ExamSubject-0.png,MCQ
+,,Who was the first president of the United States?,A| Thomas Jefferson; B| George Washington; C| Abraham Lincoln; D:| John Adams,B,ExamSubject-1.png,
+,,What is the Capital of Delta state?,A| Asaba; B| Abuja; C| Awka; D| Enugu,A,,
+,,How many branches does the letter 'Y' have?,A| 1; B| 2; C| 3; D| 4,B,,

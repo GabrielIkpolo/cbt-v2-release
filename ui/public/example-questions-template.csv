@@ -1,0 +1,35 @@
+# CBT-V2 Question Upload Template
+# ================================
+# 
+# INSTRUCTIONS:
+# 1. Save this file as a .csv file (e.g., "questions.csv")
+# 2. Fill in the questions below, replacing the example data
+# 3. Upload via Admin > Upload Exam
+#
+# COLUMNS:
+# - subject: Name of the exam (e.g., "Mathematics", "History")
+# - durationMinutes: Duration of the exam in minutes (e.g., 60)
+# - text: The question text
+# - options: Multiple choice options separated by semicolons (;)
+#   Format: A|Option A;B|Option B;C|Option C;D|Option D
+#   OR old format: A: Option A;B: Option B;C: Option C;D: Option D
+# - correctAnswer: The correct answer letter (A, B, C, or D)
+# - image: Optional image filename (leave blank if no image)
+#
+# IMPORTANT NOTES:
+# - For MCQ questions: Fill in options and correctAnswer
+# - For Essay questions: Leave options blank and correctAnswer blank
+# - Each row is ONE question
+# - All questions in one file belong to the SAME exam (same subject)
+#
+# EXAMPLES:
+
+subject,durationMinutes,text,options,correctAnswer,image
+Mathematics,60,What is the value of pi (approximately)?,"A|3.14159;B|2.71828;C|1.41421;D|2.23606",A,
+Mathematics,60,What is 15 × 8?,"A|120;B|110;C|130;D|100",A,
+Mathematics,60,What is the square root of 144?,"A|10;B|11;C|12;D|13",C,
+Mathematics,60,Explain the Pythagorean theorem and provide a real-world application.,,,
+Mathematics,60,Solve the quadratic equation x² + 5x + 6 = 0 and show your working.,,,
+History,45,Who was the first President of the United States?,"A|George Washington;B|Thomas Jefferson;C|Abraham Lincoln;D|Benjamin Franklin",A,
+History,45,In what year did World War II end?,"A|1943;B|1944;C|1945;D|1946",C,
+History,45,Discuss the causes and effects of the Industrial Revolution.,,,

@@ -1,0 +1,545 @@
+/* ============================================
+   MANUAL QUESTION ENTRY — Modern Admin Component
+   ============================================ */
+
+.questionEntryContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.questionEntryContainer h2 {
+    color: #1a1a2e;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* ============================================
+   CREATE EXAM BUTTON & FORM
+   ============================================ */
+.createExamBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+}
+
+.createExamBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.createExamForm {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    border-left: 4px solid #3b82f6;
+}
+
+.createExamForm h3 {
+    color: #1e40af;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+}
+
+.createExamSubmitBtn {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+.createExamSubmitBtn:hover:not(:disabled) {
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+
+/* ============================================
+   EXAM SELECTOR
+   ============================================ */
+.examSelectWrapper {
+    margin-bottom: 24px;
+}
+
+.examSelect {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 16px;
+    border: 2px solid #e1e5eb;
+    border-radius: 12px;
+    font-size: 14px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.examSelect:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* ============================================
+   QUESTION FORM
+   ============================================ */
+.questionForm {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.formHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.formHeader h3 {
+    color: #1a1a2e;
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.questionTypeToggle {
+    display: flex;
+    gap: 8px;
+}
+
+.typeButton {
+    padding: 8px 16px;
+    border: 2px solid #e1e5eb;
+    background: #ffffff;
+    color: #495057;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.typeButton:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.typeButton.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+}
+
+/* ============================================
+   FORM GROUPS & INPUTS
+   ============================================ */
+.formGroup {
+    margin-bottom: 20px;
+}
+
+.formGroup label {
+    display: block;
+    margin-bottom: 8px;
+    color: #495057;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.fieldHint {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #6b7280;
+    font-style: italic;
+}
+
+.formInput {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e1e5eb;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+}
+
+.formInput:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.select {
+    width: auto;
+    min-width: 120px;
+}
+
+/* ============================================
+   MCQ OPTIONS SECTION
+   ============================================ */
+.optionsSection {
+    margin-bottom: 20px;
+}
+
+.optionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.optionRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.optionLetter {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.optionInput {
+    flex: 1;
+}
+
+.removeOptionBtn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.removeOptionBtn:hover {
+    background: #fecaca;
+}
+
+.addOptionBtn {
+    padding: 8px 16px;
+    border: 2px dashed #cbd5e1;
+    background: transparent;
+    color: #64748b;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.addOptionBtn:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.correctAnswerSection {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ============================================
+   FORM ACTIONS
+   ============================================ */
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.cancelBtn, .submitBtn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cancelBtn {
+    background: #f1f5f9;
+    color: #475569;
+    border: none;
+}
+
+.cancelBtn:hover {
+    background: #e2e8f0;
+}
+
+.submitBtn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.submitBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* ============================================
+   QUESTIONS LIST SECTION
+   ============================================ */
+.questionsListSection h3 {
+    color: #1a1a2e;
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+.questionCount {
+    display: inline-block;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 16px;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+.questionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.questionCard {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    padding: 16px;
+    transition: all 0.2s ease;
+}
+
+.questionCard:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.even {
+    border-left: 4px solid #667eea;
+}
+
+.odd {
+    border-left: 4px solid #764ba2;
+}
+
+.questionHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.questionNumber {
+    padding: 4px 12px;
+    background: #f1f5f9;
+    color: #475569;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.questionTypeBadge {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.questionTypeBadge.mcq {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.questionTypeBadge.essay {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.deleteQuestionBtn {
+    margin-left: auto;
+    padding: 6px 12px;
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.deleteQuestionBtn:hover {
+    background: #fecaca;
+}
+
+.questionText {
+    color: #1a1a2e;
+    font-size: 15px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.questionContent {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.questionImageContainer {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.questionImage {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.imageNotFound {
+    display: none;
+    padding: 12px;
+    background: #fef3c7;
+    border-radius: 8px;
+    color: #92400e;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* ============================================
+   MCQ OPTIONS DISPLAY
+   ============================================ */
+.mcqOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 44px;
+}
+
+.optionItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.optionItem.correct {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.optionItem .optionLetter {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+}
+
+.correctIcon {
+    margin-left: auto;
+    color: #16a34a;
+    font-weight: bold;
+}
+
+/* ============================================
+   ESSAY REFERENCE DISPLAY
+   ============================================ */
+.essayReference {
+    padding: 12px 16px;
+    background: #fffbeb;
+    border-radius: 8px;
+    margin-left: 44px;
+    font-size: 14px;
+}
+
+.essayReference strong {
+    color: #92400e;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.essay-reference p {
+    margin: 4px 0 0 0;
+    color: #78350f;
+}
+
+/* ============================================
+   LOADING & EMPTY STATES
+   ============================================ */
+.loadingState,
+.noQuestions {
+    text-align: center;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 12px;
+    color: #6c757d;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    .questionEntryContainer {
+        padding: 16px;
+    }
+    
+    .formHeader {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .questionTypeToggle {
+        justify-content: center;
+    }
+    
+    .optionRow {
+        flex-wrap: wrap;
+    }
+    
+    .mcqOptions {
+        padding-left: 0;
+    }
+}

@@ -1,0 +1,341 @@
+/* ============================================
+   Feedback Section — Premium Component
+   Beautiful form + feedback list display
+   ============================================ */
+
+.feedbackContainer {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.feedbackHeader {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.feedbackHeader h2 {
+    font-size: 1.8rem;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.feedbackHeader p {
+    color: #6b7c8d;
+    font-size: 1rem;
+}
+
+/* ============================================
+   FEEDBACK CARD — Shared Container
+   ============================================ */
+
+.feedbackCard {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8ecf0;
+    margin-bottom: 24px;
+}
+
+.feedbackCard h3 {
+    font-size: 1.2rem;
+    color: #1a1a2e;
+    margin: 0 0 24px 0;
+    font-weight: 700;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f0f2f5;
+}
+
+.cardHeader h3 {
+    margin: 0;
+}
+
+/* ============================================
+   FORM STYLING
+   ============================================ */
+
+.feedbackForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formGroup label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.labelIcon {
+    font-size: 1rem;
+}
+
+.formInput {
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: #fafbfc;
+    font-family: inherit;
+}
+
+.formInput:focus {
+    outline: none;
+    border-color: #4a90d9;
+    box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.1);
+    background: #ffffff;
+}
+
+.formInput::placeholder {
+    color: #9ca3af;
+}
+
+.selectInput {
+    cursor: pointer;
+}
+
+.textareaInput {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ============================================
+   STAR RATING
+   ============================================ */
+
+.stars {
+    display: flex;
+    gap: 4px;
+}
+
+.star {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #d1d5db;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+    line-height: 1;
+}
+
+.star:hover {
+    transform: scale(1.2);
+}
+
+.star.filled {
+    color: #f59e0b;
+}
+
+/* ============================================
+   SUBMIT BUTTON
+   ============================================ */
+
+.submitBtn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(74, 144, 217, 0.3);
+}
+
+.submitBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 217, 0.4);
+}
+
+.submitBtn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Spinner */
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   FEEDBACK LIST
+   ============================================ */
+
+.feedbackList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.feedbackItem {
+    padding: 20px;
+    background: #fafbfc;
+    border-radius: 12px;
+    border: 1px solid #e8ecf0;
+    transition: all 0.2s ease;
+}
+
+.feedbackItem:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.feedbackItemHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.feedbackMeta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.categoryBadge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.feedbackAuthor {
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.9rem;
+}
+
+.feedbackDate {
+    color: #9ca3af;
+    font-size: 0.85rem;
+}
+
+.feedbackItemActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.deleteBtn {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.2s ease;
+    padding: 4px;
+}
+
+.deleteBtn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.feedbackSubject {
+    font-size: 1rem;
+    color: #1a1a2e;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+}
+
+.feedbackMessage {
+    color: #4b5563;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ============================================
+   EMPTY & LOADING STATES
+   ============================================ */
+
+.loadingState,
+.emptyState {
+    text-align: center;
+    padding: 48px 20px;
+    color: #9ca3af;
+}
+
+.loadingState .spinner {
+    border-color: rgba(74, 144, 217, 0.3);
+    border-top-color: #4a90d9;
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 16px;
+}
+
+.emptyIcon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.emptyState h4 {
+    color: #6b7c8d;
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .feedbackCard {
+        padding: 24px 20px;
+    }
+    
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+    
+    .feedbackItemHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

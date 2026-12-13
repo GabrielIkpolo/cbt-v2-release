@@ -1,0 +1,265 @@
+/* ============================================
+   AUDIT LOG VIEWER — Modern Admin Component
+   ============================================ */
+
+.auditLogContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.auditLogContainer h2 {
+    color: #1a1a2e;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* ============================================
+   FILTER SECTION
+   ============================================ */
+.filterSection {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filterSelect {
+    padding: 12px 16px;
+    border: 2px solid #e1e5eb;
+    border-radius: 12px;
+    font-size: 14px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filterSelect:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.statsSummary {
+    display: flex;
+    gap: 16px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.statItem strong {
+    color: #495057;
+}
+
+/* ============================================
+   LOGS LIST
+   ============================================ */
+.logsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.logCard {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    padding: 16px;
+    transition: all 0.2s ease;
+}
+
+.logCard:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.even {
+    border-left: 4px solid #667eea;
+}
+
+.odd {
+    border-left: 4px solid #764ba2;
+}
+
+.logHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.actionIcon {
+    font-size: 20px;
+}
+
+.actionBadge {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-role {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-activated {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-deactivated {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.timestamp {
+    margin-left: auto;
+    font-size: 12px;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.actionDescription {
+    color: #334155;
+    font-size: 14px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.logFooter {
+    display: flex;
+    gap: 24px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 13px;
+    color: #64748b;
+    flex-wrap: wrap;
+}
+
+.performedBy strong {
+    color: #475569;
+}
+
+.affectedUser {
+    color: #667eea;
+}
+
+/* ============================================
+   LOADING & EMPTY STATES
+   ============================================ */
+.loadingState,
+.noResults {
+    text-align: center;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 12px;
+    color: #6c757d;
+}
+
+/* ============================================
+   PAGINATION CONTROLS — Modern Design
+   ============================================ */
+.paginationControls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 8px;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.paginationInfo {
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.paginationButtons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.pageButton {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid #e1e5eb;
+    background-color: #ffffff;
+    color: #495057;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pageButton:hover:not(:disabled) {
+    background-color: #f8f9fa;
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.pageButton.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.pageButton.active:hover {
+    background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+}
+
+.pageButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ellipsis {
+    padding: 0 8px;
+    color: #adb5bd;
+    font-weight: 600;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    .auditLogContainer {
+        padding: 16px;
+    }
+    
+    .filterSection {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .logHeader {
+        flex-wrap: wrap;
+    }
+    
+    .timestamp {
+        margin-left: 0;
+        width: 100%;
+        order: -1;
+    }
+}

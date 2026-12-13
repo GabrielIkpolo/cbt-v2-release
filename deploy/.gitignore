@@ -1,0 +1,5 @@
+# ── Environment files (never commit secrets) ──
+.env
+
+# ── Uploaded files (stored on host, not tracked in git) ──
+file-storage/

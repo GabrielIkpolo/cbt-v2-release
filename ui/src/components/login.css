@@ -1,0 +1,115 @@
+.cbtTitle {
+    text-align: center;
+    font-size: 12px;
+    font-weight: lighter;
+    width: 400px;
+    margin: auto;
+    margin-top: 5rem;
+
+}
+
+.login {
+    width: 400px;
+    margin: auto;
+    border: 1px solid black;
+    margin-top: 100px;
+    border-radius: 10px;
+}
+
+
+h2 {
+    text-align: center;
+    padding-top: 50px;
+    padding-bottom: 20px;
+}
+
+.errorMessage {
+    text-align: center;
+    color: red;
+}
+
+.inputes {
+    text-align: center;
+    padding: 15px;
+}
+
+input {
+    padding: 10px;
+    width: 300px;
+    border-radius: 10px;
+    border-width: 1px;
+}
+
+.submitBtn {
+    width: 320px;
+    height: 35px;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgb(247, 15, 15);
+    margin-top: 10px;
+    margin-bottom: 2rem;
+    margin-right: auto;
+    margin-left: auto;
+    cursor: pointer;
+
+
+    transition: background-color 0.3s ease;
+    /* Add transition for smooth effect */
+    display: block;
+    /* make the button a block element for centering */
+    text-align: center;
+    /* Center the text horizontally */
+    color: white;
+    font-size: 16px;
+}
+
+.submitBtn:hover {
+    background-color: #ff3333;
+    /* Change background color on hover */
+    transform: translateY(-2px);
+    /* Add a slight lift effect on hover */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    /* Add shadow on hover for depth */
+}
+
+
+
+
+@media (max-width: 600px) {
+
+    .parrentDiv {
+        /* Add some padding to the sides on mobile */
+        padding: 0 20px;
+        margin-top: 2rem;
+    }
+
+    .cbtTitle,
+    .login {
+        /* Change from fixed width to a flexible width */
+        width: 100%; 
+        margin-top: 20px; 
+    }
+    
+    .login {
+        margin-top: 50px;
+    }
+
+    /* Make the form elements fill their container */
+    .loginForm {
+        /* Add padding inside the form */
+        padding: 0 15px;
+        box-sizing: border-box; 
+    }
+
+    .inputes input,
+    .submitBtn {
+        /* The inputs and button should take the full available width */
+        width: 100%;
+        box-sizing: border-box; 
+    }
+
+    .submitBtn {
+        margin-bottom: 3rem;
+    }
+}

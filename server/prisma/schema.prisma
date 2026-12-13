@@ -1,0 +1,272 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ============================================
+// Enums for type safety across the application
+// ============================================
+enum Role {
+  STUDENT
+  LECTURER
+  ADMIN
+}
+
+enum QuestionType {
+  MCQ
+  ESSAY
+}
+
+model Question {
+  id               String             @id @default(auto()) @map("_id") @db.ObjectId
+  text             String
+  options          Json? // For MCQ only: {"A": "text", "B": "text"}
+  correctAnswer    String? // For MCQ only (letter)
+  referenceAnswer  String? // For ESSAY only (model answer for LLM grading)
+  questionType     QuestionType       @default(MCQ)
+  image            String?
+  createdAt        DateTime           @default(now())
+  exam             Exam               @relation(fields: [examId], references: [id])
+  examId           String             @db.ObjectId
+  AnsweredQuestion AnsweredQuestion[]
+  EssayAnswer      EssayAnswer[]
+}
+
+model Exam {
+  id                 String           @id @default(auto()) @map("_id") @db.ObjectId
+  questions          Question[]
+  durationMinutes    Int
+  subject            String
+  isActive           Boolean          @default(true) // When false, exam is hidden from students
+  examResults        ExamResult[]
+  examsInProgress    ExamInProgress[]
+  totalExamsTaken    Int              @default(0)
+  UserExamResult     UserExamResult[]
+  // Essay module toggle — when false, essay questions are hidden from students and not scored
+  essayModuleEnabled Boolean          @default(false)
+  // Maximum score allocated to essay section (only used if essayModuleEnabled is true)
+  essayMaxScore      Float            @default(0)
+}
+
+// ============================================
+// NOTE: Student and Candidate models removed.
+// All users (students, lecturers, admins) are managed via the User model with role field.
+// ExamResult now relates only to User. ExamInProgress relates only to User.
+// Legacy Student/Candidate data can be migrated into User if needed.
+// ============================================
+
+model ExamResult {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  exam          Exam     @relation(fields: [examId], references: [id])
+  score         Int
+  userResponses Json
+  createdAt     DateTime @default(now())
+  status        String
+  examId        String   @db.ObjectId
+  user          User     @relation(fields: [userId], references: [id])
+  userId        String   @db.ObjectId
+}
+
+model ExamInProgress {
+  id                   String             @id @default(auto()) @map("_id") @db.ObjectId
+  user                 User               @relation(fields: [userId], references: [id])
+  exam                 Exam               @relation(fields: [examId], references: [id])
+  userId               String             @db.ObjectId
+  examId               String             @db.ObjectId
+  currentQuestionIndex Int
+  startTime            DateTime           @default(now())
+  endTime              DateTime?
+  answeredQuestions    AnsweredQuestion[]
+  essayAnswers         EssayAnswer[]
+  score                Float              @default(0)
+}
+
+// ============================================
+// HIERARCHY: School → Faculty → Department
+// Replaces hardcoded department list with admin-managed structure
+// ============================================
+model School {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  name      String    @unique
+  code      String    @unique
+  faculties Faculty[]
+  users     User[]
+  createdAt DateTime  @default(now())
+}
+
+model Faculty {
+  id          String       @id @default(auto()) @map("_id") @db.ObjectId
+  name        String       @unique
+  code        String       @unique
+  schoolId    String       @db.ObjectId
+  school      School       @relation(fields: [schoolId], references: [id])
+  departments Department[]
+  users       User[]
+  createdAt   DateTime     @default(now())
+}
+
+model Department {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String   @unique
+  code      String   @unique
+  facultyId String   @db.ObjectId
+  faculty   Faculty  @relation(fields: [facultyId], references: [id])
+  users     User[]
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id                 String           @id @default(auto()) @map("_id") @db.ObjectId
+  name               String
+  email              String           @unique
+  password           String
+  registrationNumber String?          @unique
+  // NEW: Hierarchical department structure (replaces plain string)
+  schoolId           String?          @db.ObjectId
+  school             School?          @relation(fields: [schoolId], references: [id])
+  facultyId          String?          @db.ObjectId
+  faculty            Faculty?         @relation(fields: [facultyId], references: [id])
+  departmentId       String?          @db.ObjectId
+  department         Department?      @relation(fields: [departmentId], references: [id])
+  // Legacy field kept for backward compatibility during migration
+  departmentLegacy   String?
+  level              String?
+  role               Role             @default(STUDENT)
+  enableUpdate       Boolean?         @default(false)
+  takenExam          Int              @default(0)
+  totalExamsTaken    Int              @default(0)
+  passportPhoto      String? // Optional: path to uploaded passport photo
+  createdAt          DateTime         @default(now())
+  userExamResults    ExamResult[]
+  examInProgress     ExamInProgress[]
+  UserExamResult     UserExamResult[]
+  feedbacks          Feedback[]
+}
+
+model AnsweredQuestion {
+  id               String         @id @default(auto()) @map("_id") @db.ObjectId
+  question         Question       @relation(fields: [questionId], references: [id])
+  examInProgress   ExamInProgress @relation(fields: [examInProgressId], references: [id])
+  selectedOption   String
+  isCorrect        Boolean        @default(false)
+  createdAt        DateTime       @default(now())
+  questionId       String         @db.ObjectId
+  examInProgressId String         @db.ObjectId
+
+  @@unique([questionId, examInProgressId], name: "question_examInProgressId_unique")
+}
+
+model UserExamResult {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  user          User     @relation(fields: [userId], references: [id])
+  exam          Exam     @relation(fields: [examId], references: [id])
+  score         Int
+  userResponses Json
+  createdAt     DateTime @default(now())
+  status        String?
+  userId        String   @db.ObjectId
+  examId        String   @db.ObjectId
+}
+
+// ============================================
+// ESSAY ANSWERS — Phase 5: Theory/Essay Questions with LLM Grading
+// ============================================
+model EssayAnswer {
+  id               String          @id @default(auto()) @map("_id") @db.ObjectId
+  question         Question        @relation(fields: [questionId], references: [id])
+  examInProgress   ExamInProgress  @relation(fields: [examInProgressId], references: [id])
+  studentText      String
+  llmGrade         Float? // Auto-graded score (0-100)
+  llmFeedback      String? // LLM-generated feedback
+  humanGrade       Float? // Manual override by lecturer
+  status           EssayStatus     @default(PENDING)
+  questionId       String          @db.ObjectId
+  examInProgressId String          @db.ObjectId
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @default(now())
+  gradeAuditLogs   GradeAuditLog[] // Audit trail for all grade changes
+
+  @@unique([questionId, examInProgressId], name: "question_examInProgressId_unique")
+}
+
+enum EssayStatus {
+  PENDING
+  GRADED
+  REVIEWED
+}
+
+enum GradeChangeType {
+  LLM_GRADE
+  HUMAN_OVERRIDE
+}
+
+// ============================================
+// AUDIT ACTION TYPES
+// ============================================
+enum AuditAction {
+  ROLE_CHANGED // User role changed (Student → Lecturer/Admin)
+  EXAM_ACTIVATED // Exam marked as active
+  EXAM_DEACTIVATED // Exam marked as inactive
+}
+
+// ============================================
+// AUDIT LOG — Track admin actions for security
+// ============================================
+model AuditLog {
+  id              String      @id @default(auto()) @map("_id") @db.ObjectId
+  action          AuditAction // Type of action performed
+  userId          String?     @db.ObjectId // User whose record was changed (nullable for exam actions)
+  userEmail       String?
+  userName        String?
+  oldRole         String? // Previous role (for ROLE_CHANGED actions)
+  newRole         String? // New role (for ROLE_CHANGED actions)
+  examId          String?     @db.ObjectId // Exam ID (for EXAM_ACTIVATED/DEACTIVATED)
+  examSubject     String?
+  performedBy     String      @db.ObjectId // Admin who performed the action
+  performedByName String // Admin name
+  timestamp       DateTime    @default(now())
+}
+
+// ============================================
+// GRADE AUDIT LOG — Track all essay grading changes
+// ============================================
+model GradeAuditLog {
+  id            String          @id @default(auto()) @map("_id") @db.ObjectId
+  essayAnswer   EssayAnswer     @relation(fields: [essayAnswerId], references: [id])
+  essayAnswerId String          @db.ObjectId
+  previousScore Float? // Score before this change (null for first grade)
+  newScore      Float // Score after this change
+  changedBy     String          @db.ObjectId // User ID who made the change
+  changedByName String? // Display name of the changer
+  changeType    GradeChangeType @default(LLM_GRADE) // LLM_GRADE, HUMAN_OVERRIDE
+  reason        String? // Optional reason for the change
+  createdAt     DateTime        @default(now())
+}
+
+// ============================================
+// FEEDBACK — User feedback and suggestions
+// ============================================
+model Feedback {
+  id        String           @id @default(auto()) @map("_id") @db.ObjectId
+  user      User             @relation(fields: [userId], references: [id])
+  userId    String           @db.ObjectId
+  userName  String?
+  userEmail String?
+  subject   String
+  category  FeedbackCategory @default(general)
+  message   String
+  rating    Int              @default(5) // 1-5 stars
+  createdAt DateTime         @default(now())
+}
+
+enum FeedbackCategory {
+  general
+  bug
+  feature
+  suggestion
+  other
+}

@@ -1,0 +1,431 @@
+/* ============================================
+   EXAM IN PROGRESS VIEW — Modern Admin Dashboard
+   ============================================ */
+
+.examInProgressView {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.examInProgressView h1 {
+    color: #1a1a2e;
+    margin-bottom: 20px;
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   SEARCH AND STATUS BAR
+   ============================================ */
+.searchAndStatusContainer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.searchBoxWrapper {
+    flex: 1;
+    min-width: 300px;
+}
+
+.searchBox {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #e1e5eb;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+}
+
+.searchBox:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.liveStatusBadge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2e7d32;
+    white-space: nowrap;
+}
+
+/* ============================================
+   RESULTS SUMMARY
+   ============================================ */
+.resultsSummary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 0 4px;
+}
+
+.totalRecords {
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* ============================================
+   TABLE CONTAINER & STYLING
+   ============================================ */
+.tableContainer {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.examInProgressTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.examInProgressTableHead tr {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.examInProgressTh {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #ffffff;
+    border: none;
+    white-space: nowrap;
+}
+
+.examInProgressTd {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.evenRow {
+    background-color: #ffffff;
+}
+
+.oddRow {
+    background-color: #fafbfc;
+}
+
+.examInProgressTable tbody tr:hover {
+    background-color: #f5f7ff;
+    transition: background-color 0.2s ease;
+}
+
+.studentNameCell {
+    font-weight: 500;
+    color: #1a1a2e;
+}
+
+/* ============================================
+   PROGRESS CELL STYLING
+   ============================================ */
+.progressCell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+}
+
+.progressText {
+    font-size: 13px;
+    color: #6c757d;
+    white-space: nowrap;
+    min-width: 45px;
+}
+
+.progressBarWrapper {
+    flex: 1;
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.miniProgressBar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.miniProgressBar.high {
+    background: linear-gradient(90deg, #4caf50 0%, #66bb6a 100%);
+}
+
+.miniProgressBar.medium {
+    background: linear-gradient(90deg, #ff9800 0%, #ffa726 100%);
+}
+
+.miniProgressBar.low {
+    background: linear-gradient(90deg, #f44336 0%, #ef5350 100%);
+}
+
+.progressPercent {
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+    min-width: 35px;
+}
+
+/* ============================================
+   SCORE BADGE STYLING
+   ============================================ */
+.scoreBadge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.scoreBadge.passing {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.scoreBadge.failing {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+.actionCell {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.actionButton {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.actionButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.actionButton:active {
+    transform: translateY(0);
+}
+
+.submitButton {
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+}
+
+.submitButton:hover {
+    background: linear-gradient(135deg, #43a047 0%, #5cb85c 100%);
+}
+
+.deleteButton {
+    background: linear-gradient(135deg, #ef5350 0%, #e57373 100%);
+}
+
+.deleteButton:hover {
+    background: linear-gradient(135deg, #e53935 0%, #d32f2f 100%);
+}
+
+/* ============================================
+   PAGINATION CONTROLS — Modern Design
+   ============================================ */
+.paginationControls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 8px;
+    gap: 16px;
+}
+
+.paginationInfo {
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.paginationButtons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.pageButton {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid #e1e5eb;
+    background-color: #ffffff;
+    color: #495057;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pageButton:hover:not(:disabled) {
+    background-color: #f8f9fa;
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.pageButton.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.pageButton.active:hover {
+    background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+}
+
+.pageButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ellipsis {
+    padding: 0 8px;
+    color: #adb5bd;
+    font-weight: 600;
+}
+
+/* ============================================
+   LOADING & ERROR STATES
+   ============================================ */
+.loadingState,
+.errorState,
+.noResultsState {
+    text-align: center;
+    padding: 48px 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.loadingState {
+    color: #6c757d;
+    font-size: 16px;
+}
+
+.errorState .errorMessage {
+    color: #dc3545;
+    font-size: 15px;
+    margin: 0;
+}
+
+.noResultsState p {
+    color: #adb5bd;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1024px) {
+    .examInProgressView {
+        padding: 16px;
+    }
+    
+    .searchAndStatusContainer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .liveStatusBadge {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .examInProgressTableHead {
+        display: none;
+    }
+    
+    .examInProgressTable,
+    .examInProgressTableBody,
+    .examInProgressTableHead tr,
+    tr,
+    th,
+    td {
+        display: block;
+    }
+    
+    .examInProgressTd {
+        padding: 8px 16px;
+        text-align: right;
+        position: relative;
+        padding-left: 50%;
+    }
+    
+    .examInProgressTd::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 16px;
+        width: 45%;
+        text-align: left;
+        font-weight: 600;
+        color: #6c757d;
+    }
+    
+    .actionCell {
+        flex-direction: column;
+    }
+    
+    .paginationControls {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* Manual refresh button (next to the live status badge) */
+.refreshNowButton {
+    padding: 0.45rem 0.9rem;
+    background: #fff;
+    border: 1px solid #6366f1;
+    color: #4f46e5;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.refreshNowButton:hover:not(:disabled) {
+    background: #eef2ff;
+}
+
+.refreshNowButton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}

@@ -1,0 +1,560 @@
+/* ============================================
+   CBT Exam Page — Premium Redesign
+   Modern, clean, professional exam interface
+   ============================================ */
+
+:root {
+  --primary-dark: #1a2332;
+  --primary-mid: #2c3e50;
+  --primary-light: #34495e;
+  --accent-blue: #4a90d9;
+  --accent-green: #27ae60;
+  --accent-orange: #f39c12;
+  --accent-red: #e74c3c;
+  --bg-light: #f5f7fa;
+  --bg-white: #ffffff;
+  --text-dark: #2c3e50;
+  --text-mid: #5a6c7d;
+  --text-light: #8899a6;
+  --border-color: #e1e8ed;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+/* ============================================
+   ROOT CONTAINER
+   ============================================ */
+
+.theExam {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+  background: var(--bg-light);
+}
+
+/* ============================================
+   TOP HEADER BAR — Timer + Progress Summary
+   ============================================ */
+
+.examTopBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.examTopBar__left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.examTopBar__questionInfo {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.examTopBar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(39, 174, 96, 0.2);
+  color: #5dde8e;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(39, 174, 96, 0.3);
+}
+
+.examTopBar__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.examTopBar__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.examTopBar__userName {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.examTopBar__roleBadge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(39, 174, 96, 0.2);
+  color: #5dde8e;
+  border: 1px solid rgba(39, 174, 96, 0.3);
+}
+
+.examTopBar__avatar {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid rgba(255,255,255,0.7);
+  box-shadow: 
+    0 4px 16px rgba(0,0,0,0.35),
+    0 0 0 3px rgba(39, 174, 96, 0.6), /* Green ring = online/active */
+    inset 0 0 0 2px rgba(255,255,255,0.15);
+  transition: all 0.3s ease;
+}
+
+.examTopBar__avatar:hover {
+  transform: scale(1.08);
+  box-shadow: 
+    0 6px 24px rgba(0,0,0,0.4),
+    0 0 0 3px rgba(39, 174, 96, 0.8),
+    inset 0 0 0 2px rgba(255,255,255,0.2);
+}
+
+/* Timer — Top Right */
+.timerContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+  min-width: 140px;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.timerIcon {
+  font-size: 1.1rem;
+}
+
+.timerText {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+/* Red timer when less than 5 minutes remaining */
+.redTimer {
+  background: linear-gradient(135deg, var(--accent-red) 0%, #c0392b 100%);
+  animation: pulseRed 1s ease-in-out infinite alternate;
+  border-color: transparent;
+}
+
+@keyframes pulseRed {
+  from { box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3); }
+  to { box-shadow: 0 4px 20px rgba(231, 76, 60, 0.6); }
+}
+
+/* ============================================
+   SECTION BANNER — MCQ / Essay Headers
+   Consistent dark gradient matching timer
+   ============================================ */
+
+.sectionIndicator {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sectionIndicator__icon {
+  font-size: 1.2rem;
+}
+
+/* Essay section banner — slightly different accent */
+.sectionIndicator--essay {
+  background: linear-gradient(135deg, #6c5ce7 0%, #a855f7 100%);
+}
+
+/* Info banner (disabled essay module) */
+.sectionIndicator--info {
+  background: linear-gradient(135deg, #fdcb6e 0%, #f39c12 100%);
+  color: #4a3520;
+}
+
+/* ============================================
+   MAIN EXAM CARD
+   ============================================ */
+
+.mainExam {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+
+.examSubject {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+  letter-spacing: -0.3px;
+}
+
+/* ============================================
+   QUESTION AREA
+   ============================================ */
+
+.question {
+  margin-top: 8px;
+}
+
+.examImage {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+  margin: 20px 0;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.theQuestion {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--text-dark);
+  margin-bottom: 28px;
+  font-weight: 500;
+}
+
+/* ============================================
+   OPTIONS GRID — MCQ Answers
+   ============================================ */
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.optionColumn {
+  position: relative;
+  padding: 16px 20px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-light);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.optionColumn:hover {
+  border-color: var(--accent-blue);
+  background: #f0f7ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 144, 217, 0.15);
+}
+
+.optionColumn.selected {
+  border-color: var(--accent-blue);
+  background: linear-gradient(135deg, #e8f4fd 0%, #d6ecfa 100%);
+  box-shadow: 0 4px 16px rgba(74, 144, 217, 0.2);
+}
+
+.optionColumn.selected::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-blue), #6bb5f0);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.optionColumn input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: var(--accent-blue);
+}
+
+.optionColumn label {
+  font-size: 1rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  line-height: 1.5;
+  word-break: break-word;
+  flex: 1;
+}
+
+.optionColumn label strong {
+  color: var(--accent-blue);
+  margin-right: 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* ============================================
+   ESSAY ANSWER AREA
+   ============================================ */
+
+.essayAnswerArea {
+  margin-top: 8px;
+}
+
+.essayHint {
+  background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+  border-left: 4px solid var(--accent-orange);
+  padding: 14px 18px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  color: #6b4f0a;
+  line-height: 1.5;
+}
+
+/* ============================================
+   NAVIGATION BUTTONS
+   ============================================ */
+
+.navigationButtons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  gap: 16px;
+}
+
+.prev,
+.next {
+  padding: 12px 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.prev {
+  background: var(--bg-light);
+  color: var(--text-mid);
+  border: 2px solid var(--border-color);
+}
+
+.prev:hover {
+  background: var(--primary-mid);
+  color: white;
+  border-color: var(--primary-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.25);
+}
+
+.next {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, #357abd 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(74, 144, 217, 0.3);
+}
+
+.next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 144, 217, 0.4);
+}
+
+/* ============================================
+   END EXAM BUTTON
+   ============================================ */
+
+.endExam {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.endExamBtn {
+  padding: 14px 40px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: linear-gradient(135deg, var(--accent-red) 0%, #c0392b 100%);
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(231, 76, 60, 0.3);
+  letter-spacing: 0.3px;
+}
+
+.endExamBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(231, 76, 60, 0.4);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+.progressBarContainer {
+  width: 100%;
+  height: 10px;
+  background: var(--border-color);
+  border-radius: 5px;
+  margin-top: 28px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  font-size: 0.7rem;
+  color: white;
+  font-weight: 600;
+}
+
+.progressBar.high {
+  background: linear-gradient(90deg, var(--accent-green) 0%, #2ecc71 100%);
+}
+
+.progressBar.medium {
+  background: linear-gradient(90deg, var(--accent-orange) 0%, #e67e22 100%);
+}
+
+.progressBar.low {
+  background: linear-gradient(90deg, var(--accent-red) 0%, #c0392b 100%);
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+  font-size: 1.3rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.loadingContainer::before {
+  content: '';
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  margin-right: 16px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+  .theExam {
+    padding: 16px 12px 32px;
+  }
+
+  .examTopBar {
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 18px;
+  }
+
+  .examTopBar__left,
+  .examTopBar__right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mainExam {
+    padding: 20px 16px;
+  }
+
+  .examSubject {
+    font-size: 1.2rem;
+  }
+
+  .optionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .navigationButtons {
+    flex-direction: column;
+  }
+
+  .prev,
+  .next {
+    width: 100%;
+    text-align: center;
+  }
+
+  .endExamBtn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .examTopBar__questionInfo {
+    font-size: 0.85rem;
+  }
+
+  .timerContainer {
+    min-width: 120px;
+    padding: 8px 14px;
+    font-size: 1rem;
+  }
+
+  .sectionIndicator {
+    font-size: 1rem;
+    padding: 12px 16px;
+  }
+}
