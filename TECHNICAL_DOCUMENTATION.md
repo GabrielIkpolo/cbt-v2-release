@@ -75,9 +75,9 @@ A subtle but critical bug affected live admin monitoring: **the "Exams In Progre
 Chrome applies *intensive timer throttling* to pages that have been running for more than ~5 minutes without focus/interaction: `setInterval`/`setTimeout` callbacks are limited to roughly one wake per minute, and in some contexts (background tabs, headless environments) they stop firing entirely. The exam page's 20-second checkpoint interval was therefore **frozen by the browser** after a few minutes — no checkpoints reached the server, so the admin table showed stale data.
 
 This also explained the symptom pattern precisely:
-- ✅ Start worked — the first checkpoint fires seconds after page load (before throttling kicks in)
-- ❌ Mid-exam never updated — interval frozen
-- ✅ End worked — button clicks are *event handlers*, which browsers never throttle
+- OK: Start worked — the first checkpoint fires seconds after page load (before throttling kicks in)
+- NOT OK: Mid-exam never updated — interval frozen
+- OK: End worked — button clicks are *event handlers*, which browsers never throttle
 
 ### The fix (three layers, all in `ui/src/pages/ExamPage.jsx`)
 1. **Event-driven checkpoints** — every answer change schedules a debounced (~2.5s) checkpoint send. User interaction always resets Chrome's throttle budget, so an active student's answers reach the DB within seconds regardless of throttling.

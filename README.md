@@ -1,168 +1,393 @@
-# CBT-V2 — Computer-Based Testing Platform
+# CBT-V2 — Computer-Based Testing Application
 
-A modern, self-hosted **Computer-Based Testing (CBT)** platform designed for schools, universities, and training institutions that need to run secure examinations over a local network — no internet connection required.
-
-Built with **React + Vite**, **Node.js/Express**, **Prisma ORM**, and **MongoDB**.
+A full-featured, production-ready Computer-Based Testing (CBT) platform built with Node.js, Express, React, and MongoDB. Designed for administering exams to 8–150 concurrent students through a local access point.
 
 ---
 
-## ✨ Features
+## Features
 
-### For Students
-- 📝 **MCQ exams** with shuffled questions and options
-- ✍️ **Essay/theory questions** with rich-text answers and automatic grading (LLM-powered, with keyword-based fallback)
-- 💾 **Resilient answer persistence** — answers are cached in `localStorage` and synced to the server via debounced checkpoints; a page refresh never loses progress
-- ⏱️ Server-calibrated exam timer that survives page reloads
-- 📸 Optional passport photo upload during registration
-- 🔒 Anti-cheat monitoring: tab-switch detection, copy/paste blocking, DevTools detection (events logged for the invigilator)
+### Authentication & User Management
+- Role-based access control: **Student**, **Lecturer**, **Admin**
+- JWT-based authentication with secure password hashing (bcrypt)
+- Registration with optional passport photo upload (JPEG, PNG, GIF, WebP — max 5MB)
+- Profile update functionality for students (including photo management)
+- Admin user management: view, search, paginate, reset exam status
 
-### For Admins & Lecturers
-- 👁️ **Live "Exams In Progress" dashboard** — watch students' progress and scores update in real time while exams are running
-- 🏫 Manage **Schools → Faculties → Departments** hierarchy
-- 👥 User management with role-based access (ADMIN / LECTURER / STUDENT) and per-user exam reset
-- 📤 Bulk question upload via CSV (MCQ and/or essay in one file)
-- ✍️ Manual question entry, image attachments for questions
-- 🤖 **Essay grading review** — auto-graded essays with AI feedback, plus manual override by lecturers
-- 📊 Paginated results with school/department filtering and export
-- 🔐 Audit log of administrative actions
+### Organizational Structure
+- Hierarchical School → Faculty → Department management
+- Cascading dropdowns during registration
+- Full CRUD operations for schools, faculties, and departments
+- Users can be assigned to any level of the hierarchy
 
-### Architecture Highlights
-- **Hybrid client/server checkpoint system** — answers are batched and synced efficiently (≈80% fewer DB writes than per-click saving) while still giving the admin near-real-time visibility
-- **Throttle-proof checkpoints** — event-driven answer syncing that works around browser timer throttling (see [Technical Documentation](TECHNICAL_DOCUMENTATION.md))
-- **Production-ready deployment** — pm2 cluster mode, nginx reverse proxy with gzip and static caching, Docker Compose option included
+### Exam Management
+- **CSV Upload**: Bulk import exams with questions in a single file
+- **Manual Question Entry**: Add questions one at a time through the UI
+- Two question types:
+  - **MCQ** (Multiple Choice): A/B/C/D/E options, auto-scored
+  - **Essay/Theory**: Rich text input, graded via LLM or manually by lecturers
+- Exam settings: duration, active/inactive toggle, essay module enable/disable, max essay score allocation
+- Question randomization per exam session
+- **Image Support**: Questions can include images (diagrams, charts, figures). Admins upload images through the admin panel; images are stored on disk and served via a dedicated API endpoint. Images appear inline during the exam.
+
+### Exam Taking (Student Experience)
+- Secure exam environment with screen security:
+  - Tab-switch detection and logging
+  - Copy-paste prevention
+  - Browser back-button/refresh protection
+- Hybrid answer caching:
+  - Answers saved to localStorage on every selection (survives page refresh)
+  - Auto-save checkpoint every 10–15 seconds
+  - Full server sync every 5 minutes
+- Section-based layout for exams with both MCQ and Essay questions
+- Live countdown timer with warnings at 5 min, 1 min, and 30 sec remaining
+- Progress tracking (25%, 50%, 75% milestones)
+- One-exam-per-student enforcement (admin must reset to allow retake)
+
+### Real-Time Admin Monitoring
+- Server-Sent Events (SSE) for live exam progress dashboard
+- See which students have started, their current score, and questions answered in real time
+- Security event alerts (tab switches, copy attempts, etc.)
+- Exam submission notifications
+- Auto-heartbeat to keep SSE connections alive
+
+### Grading & Results
+- **MCQ**: Instant auto-grading on submission
+- **Essay**: Multi-tier grading:
+  - LLM auto-grading (OpenAI GPT, Anthropic Claude, or local model via Ollama/LM Studio)
+  - Keyword-based fallback when no API key is configured
+  - Human override by lecturers/admins with full audit trail
+- Grade audit logs track every score change (who changed it, from what to what, why)
+- Paginated results table with search and filter by school/faculty/department
+- Score breakdown: MCQ correct count, essay scores, final weighted percentage
+
+### Audit & Security
+- Comprehensive audit logging for all admin actions:
+  - Role changes (Student → Lecturer/Admin)
+  - Exam activation/deactivation
+  - Essay grade changes with full history
+- Detailed server-side and client-side logging throughout the application
+- Input validation on all endpoints
+- Graceful error handling and process management
+
+### Feedback System
+- Students can submit feedback, bug reports, feature requests, or suggestions
+- Rating system (1–5 stars)
+- Admin view to read and manage feedback
 
 ---
 
-## 🧱 Tech Stack
+## Technology Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React 18, Vite, Axios, react-hot-toast |
-| Backend | Node.js, Express |
-| Database | MongoDB (replica set) + Prisma ORM |
-| Auth | JWT + bcrypt |
-| Real-time admin view | Polling-based live dashboard (SSE supported as an option) |
-| Essay grading | Pluggable LLM service (OpenAI / Claude / local Ollama / keyword fallback) |
-| Deployment | pm2 cluster, nginx, Docker Compose (optional) |
+| **Backend** | Node.js 20+, Express.js |
+| **Frontend** | React 18, Vite, React Router DOM |
+| **Database** | MongoDB (single-node replica set) |
+| **ORM** | Prisma 5.x |
+| **Authentication** | JWT (jsonwebtoken), bcrypt |
+| **Real-time** | Server-Sent Events (SSE) |
+| **File Handling** | Multer + static serving. Images and passport photos stored on disk (`server/fileStorage/`), served via `/api/images/*` and `/api/passports/*` endpoints.
+| **CSV Parsing** | fast-csv |
+| **UI Components** | Ant Design, react-hot-toast |
+| **Rich Text Editor** | react-quill (for essay questions) |
 
 ---
 
-## 📁 Repository Structure
+## Prerequisites
+
+- Node.js 18+ and npm/pnpm
+- MongoDB with replica set enabled (required for write concern `w: majority`)
+- For LLM-based essay grading: OpenAI API key, Claude API key, or a local model (Ollama/LM Studio) — all optional; falls back to keyword-based grading
+
+---
+
+## Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/GabrielIkpolo/cbt.git
+cd cbt-V2
+```
+
+### 2. Backend Setup
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file in the `server/` directory:
+
+```env
+DATABASE_URL=mongodb://localhost:27017/cbt-V2?maxPoolSize=50&minPoolSize=10&w=majority&retryWrites=true
+PORT=3000
+JWT_SECRETE=your-secret-key-here
+ALLOWED_ORIGINS=http://localhost:5173,http://localhost:4173
+
+# LLM Grading (optional — falls back to keyword-based if not configured)
+LLM_PROVIDER=keyword  # openai, claude, local, keyword
+OPENAI_API_KEY=your_key_here
+OPENAI_MODEL=gpt-4o-mini
+CLAUDE_API_KEY=your_key_here
+LOCAL_MODEL_URL=http://localhost:11434/api/generate
+LOCAL_MODEL_NAME=qwen3.5-35b-a3
+```
+
+Initialize the database schema:
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+### 3. Frontend Setup
+
+```bash
+cd ../ui
+npm install
+```
+
+Create a `.env` file in the `ui/` directory:
+
+```env
+VITE_REACT_APP_API_BASE_URL=http://localhost:3000
+SECURE=false
+```
+
+---
+
+## Running the Application
+
+### Development Mode
+
+Terminal 1 (Backend):
+```bash
+cd server && npm run dev
+```
+
+Terminal 2 (Frontend):
+```bash
+cd ui && npm run dev
+```
+
+The application will be available at:
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:3000
+
+### Production Mode
+
+Build the frontend:
+```bash
+cd ui && npm run build
+```
+
+Start the backend with PM2 (multi-process, uses all CPU cores):
+```bash
+cd server && npm run deploy
+# Equivalent to: npx prisma generate && npx prisma db push && pm2 start app.js -i max
+```
+
+---
+
+## MongoDB Replica Set Setup
+
+The application requires a MongoDB replica set for write concern `w: majority`.
+
+### Local Development (Single Node)
+
+```bash
+mongod --replSet rs0 --port 27017 --dbpath /data/db
+```
+
+Then initialize the replica set from the mongo shell:
+
+```javascript
+mongo --port 27017
+rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "localhost:27017" }] })
+```
+
+### Windows Development (Multiple Nodes)
+
+```cmd
+mongod --dbpath C:\data\db1 --port 27017 --replSet rs0
+mongod --dbpath C:\data\db2 --port 27018 --replSet rs0
+mongod --dbpath C:\data\db3 --port 27019 --replSet rs0
+```
+
+Then initialize:
+```javascript
+mongo --port 27017
+rs.initiate({
+    _id: "rs0",
+    members: [
+        { _id: 0, host: "localhost:27017" },
+        { _id: 1, host: "localhost:27018" },
+        { _id: 2, host: "localhost:27019" }
+    ]
+})
+```
+
+### Production / Cloud MongoDB
+
+Mongo Atlas and other cloud providers handle replica sets automatically. Simply use the connection string provided by your host — no manual replica set initialization needed.
+
+---
+
+## API Endpoints Overview
+
+### Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/register` | Register a new user |
+| POST | `/api/login` | Login and receive JWT token |
+
+### Exams
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/exams` | List all exams (active for students, all for admin/lecturer) |
+| POST | `/api/exams/csv` | Upload exam via CSV file |
+| POST | `/api/admin/questions` | Add a single question manually |
+| PUT | `/api/admin/exam-status/toggle` | Activate/deactivate an exam |
+
+### Exam Taking
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/exams/start` | Start an exam session |
+| POST | `/api/save-user-response` | Save a single MCQ answer (real-time) |
+| POST | `/api/check-answer` | Check and save answer |
+| POST | `/api/checkpoint` | Batch save answers (auto-save every 10s + checkpoint every 5min) |
+| POST | `/api/user-exam-result/submit` | Submit final exam result |
+
+### Results & Monitoring
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/exams/in-progress` | List all exams in progress (admin) |
+| GET | `/api/paginated-users-results` | Paginated results with school/faculty/department filters |
+| GET | `/api/sse/events` | SSE stream for live admin monitoring |
+
+### User Management
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/the-users` | List all users (paginated) |
+| PUT | `/api/the-users/:id` | Update user details |
+| DELETE | `/api/the-users/:id` | Delete a user |
+| PUT | `/api/resetAllExam` | Reset all students' exam status |
+
+### Admin Settings
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET/POST/PUT/DELETE | `/api/admin/settings/schools/*` | School CRUD |
+| GET/POST/PUT/DELETE | `/api/admin/settings/faculties/*` | Faculty CRUD |
+| GET/POST/PUT/DELETE | `/api/admin/settings/departments/*` | Department CRUD |
+| GET | `/api/admin/settings/cascade` | Cascading school→faculty→department for registration |
+
+### Essay Grading
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/essays/:id/grade` | Trigger LLM grading for an essay answer |
+| POST | `/api/essays/batch-grade/:examInProgressId` | Batch grade all essays for a student |
+| PUT | `/api/essays/:id/human-grade` | Submit human grade override |
+| GET | `/api/essays/:examInProgressId` | Get essay answers for review |
+
+### Audit & Feedback
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/admin/user-roles/audit-log` | View audit logs (role changes, exam status) |
+| POST | `/api/feedback` | Submit feedback as a student |
+| GET | `/api/feedback` | View all feedback (admin) |
+
+---
+
+## CSV Exam Format
+
+Upload exams via CSV with the following columns:
+
+```csv
+subject,durationMinutes,text,options,correctAnswer,questionType,referenceAnswer,essayModuleEnabled,essayMaxScore
+Mathematics Test,60,What is 2+2?,A|1;B|2;C|3;D|4,B,MCQ,,false,0
+Explain Photosynthesis,45,Describe the process of photosynthesis in plants.,,,,ESSAY,Key points: light absorption, water splitting, glucose production,true,30
+```
+
+### Option Formats
+
+**New format (recommended):** `A|Option text;B|Option text` — stored as JSON object `{"A": "Option text", ...}`
+
+**Old format (backward compatible):** `A: Option text; B: Option text` — stored as array
+
+### Column Descriptions
+
+| Column | Required | Description |
+|--------|----------|-------------|
+| subject | Yes | Exam title |
+| durationMinutes | Yes | Duration in minutes |
+| text | Yes | Question text |
+| options | MCQ only | Options separated by semicolons |
+| correctAnswer | MCQ only | Letter of the correct option (A, B, C, D, E) |
+| questionType | No | `MCQ` or `ESSAY` (defaults to MCQ) |
+| referenceAnswer | Essay only | Model answer for LLM grading |
+| essayModuleEnabled | No | `true`/`false` — enable essay section for this exam |
+| essayMaxScore | Conditional | Max score allocated to essays (only if essayModuleEnabled=true) |
+
+---
+
+## Project Structure
 
 ```
 cbt-V2/
-├── server/                  # Express + Prisma backend
-│   ├── app.js               # Entry point
-│   ├── controller/          # Route handlers (exams, users, results, essays…)
-│   ├── routes/              # API route definitions
-│   ├── services/            # SSE service, LLM grading service
-│   ├── helpers/             # Prisma client, auth middleware, logger
-│   ├── prisma/schema.prisma # Database schema
-│   └── fileStorage/         # Uploaded images & passport photos (gitignored)
-├── ui/                      # React + Vite frontend
-│   ├── src/pages/           # Student & admin pages
-│   ├── src/components/      # Reusable components
-│   └── public/              # Static assets incl. CSV template
-├── samples/                 # Sample exam CSVs (MCQ-only and MCQ+essay)
-├── deploy/                  # Docker Compose, nginx config, deployment docs
-├── exam-question-format.txt # CSV format reference
-└── TECHNICAL_DOCUMENTATION.md
+├── server/                    # Backend API
+│   ├── app.js                # Express application entry point
+│   ├── controller/           # Request handlers for all endpoints
+│   │   ├── examController.js
+│   │   ├── examResultController.js
+│   │   ├── examInProgressController.js
+│   │   ├── userController.js
+│   │   ├── adminSettingsController.js
+│   │   ├── essayController.js
+│   │   ├── passportUploadController.js
+│   │   ├── feedbackController.js
+│   │   ├── userRoleController.js
+│   │   ├── manualQuestionController.js
+│   │   └── examStatusController.js
+│   ├── routes/               # Express route definitions
+│   ├── services/             # Business logic services
+│   │   ├── sseService.js     # Server-Sent Events broadcast service
+│   │   └── llmGrader.js      # Multi-provider LLM grading engine
+│   ├── helpers/              # Utilities (auth, prisma client, logger)
+│   ├── prisma/schema.prisma  # Database schema definition
+│   └── fileStorage/          # Uploaded images and passport photos
+├── ui/                       # React frontend
+│   ├── src/
+│   │   ├── pages/            # Main page components
+│   │   │   ├── Admin.jsx     # Admin dashboard (18 management sections)
+│   │   │   ├── ExamPage.jsx  # Student exam interface
+│   │   │   ├── ExamResult.jsx# Score display with breakdown
+│   │   │   ├── SelectExam.jsx# Student exam selection
+│   │   │   └── CheckResult.jsx# Public result lookup
+│   │   ├── components/       # Reusable UI components
+│   │   │   ├── Login.jsx
+│   │   │   ├── RegistrationComponent.jsx
+│   │   │   ├── ExamInProgressComponent.jsx
+│   │   │   ├── EssayGradingReview.jsx
+│   │   │   └── ... (20+ more)
+│   │   └── utils/            # Axios instance, auth context
+│   └── dist/                 # Production build output
+├── IMPLEMENTATION_PLAN.md    # Full phased implementation roadmap
+├── TODO_DEPLOYMENT.md        # Deployment checklist and status
+└── README.md                 # This file
 ```
 
 ---
 
-## 🚀 Quick Start
+## Scaling & Performance Notes
 
-### Prerequisites
-- Node.js ≥ 18
-- MongoDB (a single-node replica set is sufficient — see `deploy/` for a Docker setup)
-- pnpm (or npm/yarn)
-
-### 1. Database
-Start MongoDB with a replica set and create the database:
-
-```bash
-# Example: single-node replica set
-mongod --replSet myReplicaSet --dbpath /data/db
-mongosh --eval "rs.initiate()"
-```
-
-Connection string format:
-```
-mongodb://localhost:27017/cbt-V2?maxPoolSize=50&minPoolSize=10&w=majority&retryWrites=true
-```
-
-### 2. Backend
-```bash
-cd server
-cp ../deploy/.env.example .env   # then edit values (DATABASE_URL, JWT_SECRETE, ALLOWED_ORIGINS)
-pnpm install
-npx prisma db push               # create/update the schema
-node app.js                      # or: pm2 start app.js -i max
-```
-
-### 3. Frontend
-```bash
-cd ui
-# set VITE_REACT_APP_API_BASE_URL in .env (e.g. http://localhost:3000)
-pnpm install
-pnpm run dev                     # development
-pnpm run build                   # production build → ui/dist
-```
-
-### 4. Production (recommended)
-Serve the built frontend through nginx and run the backend under pm2 cluster mode. Ready-made configs live in [`deploy/`](deploy/) — see [`deploy/README-DEPLOY.md`](deploy/README-DEPLOY.md).
+- **Connection Pooling**: Explicitly configured with `maxPoolSize=50`, `minPoolSize=10` to support ~40 concurrent users without cold-start latency.
+- **Hybrid Architecture**: Client-side localStorage caching reduces database writes by approximately 80% compared to per-click server saves.
+- **PM2 Cluster Mode**: Running with `-i max` spawns one process per CPU core, ideal for an 8-core machine handling 100 concurrent students.
+- **SSE vs Polling**: Replaced client-side polling with Server-Sent Events for admin monitoring, reducing unnecessary API calls significantly.
 
 ---
 
-## 📄 Question CSV Format
+## License
 
-Exams are uploaded as CSV files. Two formats are supported for options:
-
-**Current (recommended):** `A|Option text;B|Option text;C|...`
-**Legacy (still accepted):** `A: Option text; B: Option text; C: ...`
-
-Columns:
-
-| Column | Required | Notes |
-|--------|----------|-------|
-| `subject` | ✅ | Exam title (first row defines the exam) |
-| `durationMinutes` | ✅ | Exam duration in minutes |
-| `text` | ✅ | Question text |
-| `options` | MCQ only | `A\|text;B\|text;C\|text;D\|text` (E optional) |
-| `correctAnswer` | MCQ only | Single letter, e.g. `B` |
-| `image` | ❌ | Image filename or URL |
-| `questionType` | ❌ | `MCQ` (default) or `ESSAY` |
-| `referenceAnswer` | ESSAY | Model answer used for grading |
-| `essayModuleEnabled` | ❌ | `true` to enable the essay section |
-| `essayMaxScore` | ❌ | Max score for essay questions |
-
-### Sample files
-- [`samples/mcq-only-sample.csv`](samples/mcq-only-sample.csv) — a clean MCQ-only exam
-- [`samples/mcq-and-essay-sample.csv`](samples/mcq-and-essay-sample.csv) — mixed MCQ + essay exam with reference answers
-- [`ui/public/example-questions-template.csv`](ui/public/example-questions-template.csv) — annotated template
-
-Full format details: [`exam-question-format.txt`](exam-question-format.txt)
-
----
-
-## 🔐 Security Notes
-
-- Passwords are hashed with bcrypt; sessions use JWT
-- Server-side retake guards prevent exam duplication even if the UI is bypassed
-- All admin endpoints require authentication; role checks enforced server-side
-- Never commit your `.env` — it is gitignored, and `deploy/.env.example` shows the required variables with safe placeholders
-
----
-
-## 📚 Documentation
-
-- **[TECHNICAL_DOCUMENTATION.md](TECHNICAL_DOCUMENTATION.md)** — architecture, database schema, API reference, checkpoint system design, deployment & troubleshooting
-- **[exam-question-format.txt](exam-question-format.txt)** — CSV question format reference
-- **[deploy/README-DEPLOY.md](deploy/README-DEPLOY.md)** — Docker/nginx/pm2 deployment guide
-
----
-
-## 📜 License
-
-This project is provided as-is for educational and institutional use. See the repository for license details.
+ISC
