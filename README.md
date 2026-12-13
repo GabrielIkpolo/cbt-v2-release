@@ -106,8 +106,8 @@ A full-featured, production-ready Computer-Based Testing (CBT) platform built wi
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/GabrielIkpolo/cbt.git
-cd cbt-V2
+git clone https://github.com/GabrielIkpolo/cbt-v2-release.git
+cd cbt-v2-release
 ```
 
 ### 2. Backend Setup
@@ -301,13 +301,33 @@ Mongo Atlas and other cloud providers handle replica sets automatically. Simply 
 
 ## CSV Exam Format
 
-Upload exams via CSV with the following columns:
+Upload exams via CSV with the following columns.
+
+### MCQ-only exam (image column is optional — leave it empty if not needed)
 
 ```csv
-subject,durationMinutes,text,options,correctAnswer,questionType,referenceAnswer,essayModuleEnabled,essayMaxScore
-Mathematics Test,60,What is 2+2?,A|1;B|2;C|3;D|4,B,MCQ,,false,0
-Explain Photosynthesis,45,Describe the process of photosynthesis in plants.,,,,ESSAY,Key points: light absorption, water splitting, glucose production,true,30
+subject,durationMinutes,text,options,correctAnswer,image,questionType
+General Knowledge Quiz,20,What is the capital of France?,A|London;B|Berlin;C|Paris;D|Madrid,C,,MCQ
+General Knowledge Quiz,20,Which planet is known as the Red Planet?,A|Venus;B|Mars;C|Jupiter;D|Saturn,B,,MCQ
+General Knowledge Quiz,20,What is the largest ocean on Earth?,A|Atlantic;B|Indian;C|Arctic;D|Pacific,D,,MCQ
 ```
+
+To attach an image to a question, upload it via the admin panel (Upload Images) and put its filename in the `image` column, e.g. `diagram-1.png`. The image then appears inline with the question during the exam.
+
+### Complete MCQ + Essay exam (essay module enabled)
+
+```csv
+subject,durationMinutes,text,options,correctAnswer,image,questionType,referenceAnswer,essayModuleEnabled,essayMaxScore
+Introduction to Biology,60,Which organelle is known as the powerhouse of the cell?,A|Nucleus;B|Mitochondria;C|Ribosome;D|Golgi apparatus,B,,MCQ,,,
+Introduction to Biology,60,What is photosynthesis? Explain the inputs and outputs and its importance to life.,,,,ESSAY,"Photosynthesis is the process by which green plants convert light energy into chemical energy. Inputs: carbon dioxide, water and sunlight. Outputs: glucose and oxygen. Importance: it is the primary source of organic matter and atmospheric oxygen for nearly all life on Earth.",true,40
+Introduction to Biology,60,What molecule carries genetic information?,A|ATP;B|DNA;C|Glucose;D|Cholesterol,B,,MCQ,,,
+Introduction to Biology,60,Describe one way human activities affect the carbon cycle.,,,,ESSAY,"Human activities such as burning fossil fuels, deforestation and industrial agriculture release large amounts of stored carbon into the atmosphere as CO2, while deforestation reduces the number of trees that absorb CO2. The combined effect increases atmospheric greenhouse gas concentrations, enhancing the greenhouse effect and global warming.",true,40
+```
+
+Notes for mixed exams:
+- Set `essayModuleEnabled=true` and `essayMaxScore` on at least one row (they define exam-level settings).
+- Essay rows leave `options` and `correctAnswer` empty and provide a `referenceAnswer` used for grading.
+- Ready-to-upload examples live in [`samples/`](samples/): `mcq-only-sample.csv` and `mcq-and-essay-sample.csv`.
 
 ### Option Formats
 

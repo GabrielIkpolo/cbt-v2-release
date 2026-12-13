@@ -1,11 +1,11 @@
-subject,durationMinutes,text,options,correctAnswer,image,questionType,referenceAnswer,essayModuleEnabled,essayMaxScore
-General Computer Knowledge,20,Which component of a computer is often called the "brain" of the system?,A|Hard disk;B|Central Processing Unit;C|Monitor;D|Keyboard,B,,MCQ,,,
-General Computer Knowledge,20,What does HTTP stand for?,A|HyperText Transfer Protocol;B|High Transfer Text Protocol;C|Hyperlink Text Transmission Protocol;D|Home Tool Transfer Protocol,A,,MCQ,,,
-General Computer Knowledge,20,Which of these is a web browser?,A|Microsoft Excel;B|Google Chrome;C|Adobe Photoshop;D|Notepad++,B,,MCQ,,,
-General Computer Knowledge,20,What does CPU stand for?,A|Central Processing Unit;B|Computer Personal Unit;C|Central Program Utility;D|Control Processing Unit,A,,MCQ,,,
-General Computer Knowledge,20,Which storage device has the largest capacity in a typical desktop computer?,A|RAM;B|Cache memory;C|Hard disk drive;D|Register,C,,MCQ,,,
-General Computer Knowledge,20,What is the binary equivalent of the decimal number 5?,A|100;B|101;C|110;D|111,B,,MCQ,,,
-General Computer Knowledge,20,Which port is commonly used for connecting monitors?,A|USB Type-A;B|HDMI;C|Ethernet;D|Audio jack,B,,MCQ,,,
-General Computer Knowledge,20,What does RAM stand for?,A|Random Access Memory;B|Rapid Application Module;C|Read Only Additional Memory;D|Remote Access Manager,A,,MCQ,,,
-General Computer Knowledge,20,Which of the following is an operating system?,A|Oracle;B|Linux;C|MySQL;D|Python,B,,MCQ,,,
-General Computer Knowledge,20,What keyboard shortcut is commonly used to copy selected text?,A|Ctrl + X;B|Ctrl + V;C|Ctrl + C;D|Ctrl + P,C,,MCQ,,,
+subject,durationMinutes,text,options,correctAnswer,image,questionType
+General Knowledge Quiz,20,What is the capital of France?,A|London;B|Berlin;C|Paris;D|Madrid,C,,MCQ
+General Knowledge Quiz,20,Which planet is known as the Red Planet?,A|Venus;B|Mars;C|Jupiter;D|Saturn,B,,MCQ
+General Knowledge Quiz,20,What is the largest ocean on Earth?,A|Atlantic;B|Indian;C|Arctic;D|Pacific,D,,MCQ
+General Knowledge Quiz,20,How many continents are there?,A|5;B|6;C|7;D|8,C,,MCQ
+General Knowledge Quiz,20,What is the chemical symbol for Gold?,A|Go;B|Gd;C|Au;D|Ag,C,,MCQ
+General Knowledge Quiz,20,Which gas do plants absorb from the atmosphere?,A|Oxygen;B|Nitrogen;C|Carbon Dioxide;D|Hydrogen,C,,MCQ
+General Knowledge Quiz,20,What is the speed of light approximately?,A|300000 km/s;B|150000 km/s;C|500000 km/s;D|100000 km/s,A,,MCQ
+General Knowledge Quiz,20,Who painted the Mona Lisa?,A|Van Gogh;B|Picasso;C|Da Vinci;D|Michelangelo,C,,MCQ
+General Knowledge Quiz,20,What is the hardest natural substance on Earth?,A|Gold;B|Iron;C|Diamond;D|Platinum,C,,MCQ
+General Knowledge Quiz,20,Which country has the largest population?,A|India;B|USA;C|China;D|Russia,A,,MCQ
